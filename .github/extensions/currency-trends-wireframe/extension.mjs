@@ -80,7 +80,7 @@ function createServer(state) {
         'content-type': 'text/html; charset=utf-8',
         'cache-control': 'no-store',
       });
-      response.end(appHtml);
+      response.end(appHtml.replace('<script>', '<script>window.CURRENCY_CANVAS = true;</script><script>'));
       return;
     }
 

@@ -1,0 +1,11 @@
+{
+  "name": "currency-trends-training-demo",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/export-site.mjs",
+    "test": "node --test",
+    "dev": "node .github/extensions/currency-trends-wireframe/server.mjs"
+  }
+}

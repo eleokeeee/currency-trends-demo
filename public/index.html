@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Currency Trends Wireframe</title>
+    <title>Currency Lab — Demo</title>
     <style>
       :root {
         color-scheme: light;
@@ -37,6 +37,7 @@
         cursor: pointer;
       }
 
+      a:focus-visible,
       button:focus-visible,
       input:focus-visible {
         outline: 3px solid #99a0ff;
@@ -451,6 +452,17 @@
           font-size: 16px;
         }
       }
+      html { scroll-behavior: smooth; }
+      .demo-notice { padding: 14px 18px; border: 1px solid #c9ccfb; border-radius: 10px; background: var(--accent-soft); margin: 0 0 20px; line-height: 1.5; }
+      .content-section { margin-top: 22px; padding: 20px 22px; scroll-margin-top: 16px; }
+      .content-section p { line-height: 1.6; }
+      .table-scroll { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+      caption { text-align: left; padding: 12px 0; color: var(--muted); }
+      .empty-chart { margin: 8px 22px 18px; color: var(--muted); }
+      .stat.is-muted { opacity: .6; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
   </head>
   <body>
@@ -462,46 +474,47 @@
         </div>
         <p class="nav-label">Workspace</p>
         <nav class="nav">
-          <a class="active" href="#" aria-current="page"><span class="nav-dot"></span> Trends</a>
-          <a href="#"><span class="nav-dot"></span> Watchlist</a>
-          <a href="#"><span class="nav-dot"></span> Compare</a>
-          <a href="#"><span class="nav-dot"></span> Alerts</a>
+          <a class="active" href="#trends" aria-current="location"><span class="nav-dot"></span> Trends</a>
+          <a href="#watchlist"><span class="nav-dot"></span> Watchlist</a>
+          <a href="#compare"><span class="nav-dot"></span> Compare</a>
+          <a href="#about"><span class="nav-dot"></span> About data</a>
         </nav>
       </aside>
 
       <main class="main">
         <header class="topbar">
           <div>
-            <p class="eyebrow">Market overview</p>
+            <p class="eyebrow">Interactive demo</p>
             <h1>Currency trends</h1>
           </div>
-          <div class="avatar" aria-label="User profile">AK</div>
+          <div class="avatar" aria-label="Demo dashboard">FX</div>
         </header>
 
+        <p class="demo-notice"><strong>Demo data only.</strong> These are synthetic examples, not live exchange rates or historical market observations.</p>
         <section class="stats" aria-label="Currency summary">
-          <article class="stat">
-            <div class="stat-head"><span class="code">USD</span><span class="trend">+2.4%</span></div>
-            <p class="value">1.0842</p><p class="label">vs EUR · current</p>
+          <article class="stat" data-stat="USD">
+            <div class="stat-head"><span class="code">USD</span><span class="trend">DEMO</span></div>
+            <p class="value" data-stat-value="USD">—</p><p class="label" data-stat-label="USD">Sample period change</p>
           </article>
-          <article class="stat">
-            <div class="stat-head"><span class="code">EUR</span><span class="trend">+1.8%</span></div>
-            <p class="value">0.9221</p><p class="label">vs USD · current</p>
+          <article class="stat" data-stat="EUR">
+            <div class="stat-head"><span class="code">EUR</span><span class="trend">DEMO</span></div>
+            <p class="value" data-stat-value="EUR">—</p><p class="label" data-stat-label="EUR">Sample period change</p>
           </article>
-          <article class="stat">
-            <div class="stat-head"><span class="code">GBP</span><span class="trend">+0.9%</span></div>
-            <p class="value">1.2764</p><p class="label">vs USD · current</p>
+          <article class="stat" data-stat="GBP">
+            <div class="stat-head"><span class="code">GBP</span><span class="trend">DEMO</span></div>
+            <p class="value" data-stat-value="GBP">—</p><p class="label" data-stat-label="GBP">Sample period change</p>
           </article>
-          <article class="stat">
-            <div class="stat-head"><span class="code">JPY</span><span class="trend">+3.1%</span></div>
-            <p class="value">149.42</p><p class="label">vs USD · current</p>
+          <article class="stat" data-stat="JPY">
+            <div class="stat-head"><span class="code">JPY</span><span class="trend">DEMO</span></div>
+            <p class="value" data-stat-value="JPY">—</p><p class="label" data-stat-label="JPY">Sample period change</p>
           </article>
         </section>
 
-        <section class="panel" aria-labelledby="chart-title">
+        <section id="trends" class="panel" aria-labelledby="chart-title">
           <div class="panel-head">
             <div>
               <h2 id="chart-title">Relative performance</h2>
-              <p class="subtext">Indexed movement across the selected period</p>
+              <p class="subtext">Synthetic change from the start of each demo period</p>
             </div>
             <div class="periods" aria-label="Chart period">
               <button class="period" type="button" data-period="1D">1D</button>
@@ -521,11 +534,11 @@
                 <line class="grid-line" x1="50" y1="170" x2="890" y2="170"></line>
                 <line class="grid-line" x1="50" y1="235" x2="890" y2="235"></line>
                 <line class="grid-line" x1="50" y1="300" x2="890" y2="300"></line>
-                <text class="axis-text" x="10" y="44">+4%</text>
-                <text class="axis-text" x="10" y="109">+2%</text>
-                <text class="axis-text" x="18" y="174">0%</text>
-                <text class="axis-text" x="12" y="239">−2%</text>
-                <text class="axis-text" x="12" y="304">−4%</text>
+                <text class="axis-text" data-y-label="0" x="10" y="44">+4%</text>
+                <text class="axis-text" data-y-label="1" x="10" y="109">+2%</text>
+                <text class="axis-text" data-y-label="2" x="18" y="174">0%</text>
+                <text class="axis-text" data-y-label="3" x="12" y="239">−2%</text>
+                <text class="axis-text" data-y-label="4" x="12" y="304">−4%</text>
                 <text class="axis-text" data-axis-label="start" x="50" y="326">Start</text>
                 <text class="axis-text" data-axis-label="middle" x="440" y="326">Midpoint</text>
                 <text class="axis-text" data-axis-label="end" x="840" y="326">Now</text>
@@ -537,12 +550,32 @@
             </svg>
           </div>
 
+          <p class="empty-chart" id="empty-chart" hidden>Select a currency below to display a line.</p>
           <div class="legend" aria-label="Currency visibility">
             <button class="currency-toggle" type="button" data-currency="USD" aria-pressed="true"><span class="swatch usd"></span>USD</button>
             <button class="currency-toggle" type="button" data-currency="EUR" aria-pressed="true"><span class="swatch eur"></span>EUR</button>
             <button class="currency-toggle" type="button" data-currency="GBP" aria-pressed="true"><span class="swatch gbp"></span>GBP</button>
             <button class="currency-toggle" type="button" data-currency="JPY" aria-pressed="true"><span class="swatch jpy"></span>JPY</button>
           </div>
+        </section>
+        <section id="watchlist" class="panel content-section" aria-labelledby="watchlist-title">
+          <h2 id="watchlist-title">Your watchlist</h2>
+          <p id="watchlist-summary"></p>
+          <p class="subtext">Use the currency buttons above to change your selection. Preferences are saved in this browser when storage is available.</p>
+        </section>
+        <section id="compare" class="panel content-section" aria-labelledby="compare-title">
+          <h2 id="compare-title">Compare selected currencies</h2>
+          <div class="table-scroll">
+            <table><caption id="comparison-caption">Illustrative index: every series begins at 100.</caption>
+              <thead><tr><th scope="col">Currency</th><th scope="col">Start index</th><th scope="col">End index</th><th scope="col">Demo change</th></tr></thead>
+              <tbody id="comparison-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="about" class="panel content-section" aria-labelledby="about-title">
+          <h2 id="about-title">About this demo</h2>
+          <p>This dashboard demonstrates responsive design, chart controls and browser-local preferences. Its currency series are fictional. The period buttons rescale sample movements; they do not load historical date ranges.</p>
+          <p>There is no live rate feed, trading service, account system or alert monitoring. A real currency tracker would need a documented data source, base/quote conventions and observation timestamps.</p>
         </section>
         <p class="status" id="status" role="status" aria-live="polite"></p>
       </main>
@@ -563,12 +596,7 @@
       const supportedCurrencies = new Set(['USD', 'EUR', 'GBP', 'JPY']);
       const storageKey = 'currency-trends-state';
       const periodScale = { '1D': 0.4, '1W': 0.65, '1M': 1, '1Y': 1.8 };
-      const periodLabels = {
-        '1D': ['9 AM', '12 PM', 'Now'],
-        '1W': ['Mon', 'Thu', 'Sun'],
-        '1M': ['Start', 'Midpoint', 'Now'],
-        '1Y': ['Jan', 'Jul', 'Dec'],
-      };
+      const periodLabels = Object.fromEntries([...supportedPeriods].map(period => [period, ['Start', 'Middle', 'End']]));
       const currencySeries = {
         USD: [-0.4, -0.2, 0.1, -0.1, 0.4, 0.7, 0.5, 1.2, 1.5, 1.3, 2.0, 2.4],
         EUR: [-0.8, -0.5, -0.3, -0.1, 0.2, 0.5, 0.8, 0.6, 1.1, 1.5, 1.8, 2.1],
@@ -576,6 +604,10 @@
         JPY: [-0.9, -0.6, -0.4, -0.2, 0.1, 0.3, 0.5, 0.8, 1.1, 1.4, 1.7, 2.0],
       };
 
+      const canvasMode = window.CURRENCY_CANVAS === true;
+      let revision = 0;
+      let canvasWrites = Promise.resolve();
+      let pendingWrites = 0;
       let state = defaultState();
 
       function setStatus(message) {
@@ -612,54 +644,85 @@
         }
       }
 
-      async function loadState() {
+      async function loadCanvasState() {
+        const observedRevision = revision;
         try {
           const response = await fetch('/api/state');
-          if (response.ok) {
-            return normalizeState(await response.json());
+          if (!response.ok) throw new Error('Canvas state unavailable.');
+          const next = normalizeState(await response.json());
+          if (revision === observedRevision && pendingWrites === 0) {
+            state = next;
+            render(state);
           }
         } catch {
-          setStatus('Using local settings.');
+          setStatus('Canvas connection unavailable. Using local preferences.');
         }
-
-        setStatus('Using local settings.');
-        return readLocalState();
       }
 
-      function createPath(values) {
+      function demoValues(period, currency) {
+        const series = currencySeries[currency];
+        return series.map(value => (value - series[0]) * periodScale[period]);
+      }
+
+      function chartLimit(period) {
+        const largest = Math.max(...[...supportedCurrencies].flatMap(currency => demoValues(period, currency).map(Math.abs)));
+        return Math.max(4, Math.ceil(largest / 2) * 2);
+      }
+
+      function createPath(values, limit = 4) {
         const left = 50;
         const right = 890;
-        const top = 40;
-        const bottom = 300;
-        const width = right - left;
-        const step = width / (values.length - 1);
-
+        const step = (right - left) / (values.length - 1);
         return values.map((value, index) => {
           const x = left + index * step;
-          const y = Math.max(top, Math.min(bottom, 170 - value * 24));
+          const y = 170 - value * 130 / limit;
           return `${index === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
         }).join(' ');
       }
 
+      function percent(value) {
+        return `${value > 0 ? '+' : ''}${value.toFixed(2)}%`;
+      }
+
       function renderChart(period, currencies) {
         const selected = new Set(currencies);
-        const scale = periodScale[period];
-
+        const limit = chartLimit(period);
         for (const line of lines) {
           const currency = line.dataset.line;
           line.style.display = selected.has(currency) ? '' : 'none';
-          if (selected.has(currency)) {
-            const values = currencySeries[currency].map(value => value * scale);
-            line.setAttribute('d', createPath(values));
-          }
+          line.setAttribute('d', createPath(demoValues(period, currency), limit));
         }
-
+        document.querySelectorAll('[data-y-label]').forEach((label, index) => {
+          const value = limit * (1 - index / 2);
+          label.textContent = `${value > 0 ? '+' : ''}${Number(value.toFixed(2))}%`;
+        });
         const labels = periodLabels[period];
         axisLabels.start.textContent = labels[0];
         axisLabels.middle.textContent = labels[1];
         axisLabels.end.textContent = labels[2];
-        chartDescription.textContent =
-          `A ${period} line chart comparing ${currencies.join(', ') || 'no currencies'} over time.`;
+        chartDescription.textContent = `Synthetic ${period} percentage changes for ${currencies.join(', ') || 'no selected currencies'}. All lines start at zero. Not market data.`;
+        document.querySelector('#empty-chart').hidden = currencies.length > 0;
+        document.querySelector('#watchlist-summary').textContent = currencies.length
+          ? `Selected: ${currencies.join(', ')}.` : 'Your watchlist is empty. Select a currency above.';
+        for (const currency of supportedCurrencies) {
+          const change = demoValues(period, currency).at(-1);
+          document.querySelector(`[data-stat-value="${currency}"]`).textContent = percent(change);
+          document.querySelector(`[data-stat-label="${currency}"]`).textContent = `${period} synthetic change`;
+          document.querySelector(`[data-stat="${currency}"]`).classList.toggle('is-muted', !selected.has(currency));
+        }
+        const body = document.querySelector('#comparison-body');
+        body.replaceChildren();
+        for (const currency of currencies) {
+          const change = demoValues(period, currency).at(-1);
+          const row = document.createElement('tr');
+          for (const value of [currency, '100.00', (100 + change).toFixed(2), percent(change)]) {
+            const cell = document.createElement('td');
+            cell.textContent = value;
+            row.append(cell);
+          }
+          body.append(row);
+        }
+        document.querySelector('#comparison-caption').textContent = `${period} demo index: every selected series begins at 100. Values are synthetic.`;
       }
 
       function render(state) {
@@ -680,30 +743,38 @@
         renderChart(state.period, state.currencies);
       }
 
-      async function save(patch) {
-        const next = normalizeState({ ...state, ...patch });
+      function save(patch) {
+        state = normalizeState({ ...state, ...patch });
+        const savedRevision = ++revision;
+        render(state);
         try {
-          const response = await fetch('/api/state', {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify(patch),
-          });
-          if (!response.ok) {
-            throw new Error('API unavailable.');
-          }
-          state = normalizeState(await response.json());
-          render(state);
-          setStatus('Wireframe state updated.');
-        } catch (error) {
-          state = next;
-          render(state);
-          try {
-            localStorage.setItem(storageKey, JSON.stringify(state));
-            setStatus('Settings updated locally.');
-          } catch {
-            setStatus('Updated for this session. Browser storage is unavailable.');
-          }
+          localStorage.setItem(storageKey, JSON.stringify(state));
+          setStatus('Demo preferences saved in this browser.');
+        } catch {
+          setStatus('Updated for this session. Browser storage is unavailable.');
         }
+        if (!canvasMode) return;
+        const snapshot = { period: state.period, currencies: [...state.currencies] };
+        pendingWrites++;
+        canvasWrites = canvasWrites.then(async () => {
+          try {
+            const response = await fetch('/api/state', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify(snapshot),
+            });
+            if (!response.ok) throw new Error('Canvas state unavailable.');
+            const next = normalizeState(await response.json());
+            if (revision === savedRevision) {
+              state = next;
+              render(state);
+            }
+          } catch {
+            if (revision === savedRevision) setStatus('Canvas connection unavailable. Preferences are local to this browser.');
+          } finally {
+            pendingWrites--;
+          }
+        });
       }
 
       for (const button of periodButtons) {
@@ -723,11 +794,25 @@
         });
       }
 
+      state = readLocalState();
       render(state);
-      loadState().then(next => {
-        state = normalizeState(next);
-        render(state);
-      });
+      if (canvasMode) {
+        loadCanvasState();
+        setInterval(() => {
+          if (pendingWrites === 0) loadCanvasState();
+        }, 2000);
+      }
+      function updateNavigation() {
+        const destination = window.location.hash || '#trends';
+        for (const link of document.querySelectorAll('.nav a')) {
+          const active = link.getAttribute('href') === destination;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      }
+      window.addEventListener('hashchange', updateNavigation);
+      updateNavigation();
     </script>
   </body>
 </html>
