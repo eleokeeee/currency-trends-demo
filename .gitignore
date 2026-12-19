@@ -162,3 +162,6 @@ vite.config.ts.timestamp-*
 # macOS metadata
 .DS_Store
 __MACOSX/
+
+
+/Currency_Website_Fixes.patch
