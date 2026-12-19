@@ -3,9 +3,731 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Placeholder</title>
+    <title>Currency Trends Wireframe</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #18212f;
+        --muted: #667085;
+        --line: #d9dee7;
+        --surface: #ffffff;
+        --canvas: #f4f6f8;
+        --accent: #5b62e8;
+        --accent-soft: #ececfe;
+        --positive: #138a5b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #99a0ff;
+        outline-offset: 2px;
+      }
+
+      .shell {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+      }
+
+      .sidebar {
+        background: #18212f;
+        color: #fff;
+        padding: 28px 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        display: grid;
+        place-items: center;
+        border: 1px solid #8992a2;
+        border-radius: 8px;
+        font-size: 12px;
+      }
+
+      .nav-label {
+        margin: 38px 0 12px;
+        color: #9aa4b2;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .nav {
+        display: grid;
+        gap: 6px;
+      }
+
+      .nav a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        color: #cbd2dc;
+        text-decoration: none;
+        font-size: 14px;
+      }
+
+      .nav a.active {
+        background: #2d3949;
+        color: #fff;
+      }
+
+      .nav-dot {
+        width: 8px;
+        height: 8px;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+      }
+
+      .main {
+        min-width: 0;
+        padding: 30px clamp(20px, 4vw, 56px) 56px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+
+      .eyebrow {
+        margin: 0 0 6px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(26px, 4vw, 38px);
+        line-height: 1.1;
+        letter-spacing: -0.035em;
+      }
+
+      .avatar {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+
+      .stat {
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+
+      .stat-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .code {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .trend {
+        color: var(--positive);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .value {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 750;
+        letter-spacing: -0.03em;
+      }
+
+      .label {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+
+      .panel-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 20px 22px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+
+      .subtext {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .periods {
+        display: flex;
+        gap: 4px;
+        padding: 3px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: #f7f8fa;
+      }
+
+      .period {
+        min-width: 42px;
+        padding: 7px 9px;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .period.active {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 1px 4px rgba(24, 33, 47, 0.12);
+      }
+
+      .chart-wrap {
+        position: relative;
+        padding: 22px 22px 8px;
+      }
+
+      .chart {
+        width: 100%;
+        height: auto;
+        min-height: 300px;
+        display: block;
+      }
+
+      .grid-line {
+        stroke: #e7eaf0;
+        stroke-width: 1;
+      }
+
+      .axis-text {
+        fill: #7d8795;
+        font-size: 11px;
+      }
+
+      .line {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .line.usd {
+        stroke: #5b62e8;
+      }
+
+      .line.eur {
+        stroke: #19a572;
+      }
+
+      .line.gbp {
+        stroke: #e39a38;
+      }
+
+      .line.jpy {
+        stroke: #d15372;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0 22px 22px;
+      }
+
+      .currency-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .currency-toggle[aria-pressed="true"] {
+        border-color: #c9ccfb;
+        background: var(--accent-soft);
+        color: var(--ink);
+      }
+
+      .swatch {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+      }
+
+      .swatch.usd {
+        background: #5b62e8;
+      }
+
+      .swatch.eur {
+        background: #19a572;
+      }
+
+      .swatch.gbp {
+        background: #e39a38;
+      }
+
+      .swatch.jpy {
+        background: #d15372;
+      }
+
+      .status {
+        min-height: 20px;
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      @media (max-width: 900px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          padding: 14px 20px;
+        }
+
+        .sidebar .brand {
+          margin-bottom: 12px;
+        }
+
+        .sidebar .nav-label {
+          display: none;
+        }
+
+        .sidebar .nav {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 4px;
+        }
+
+        .sidebar .nav a {
+          justify-content: center;
+          padding: 9px 6px;
+          font-size: 12px;
+        }
+
+        .sidebar .nav-dot {
+          display: none;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 560px) {
+        .sidebar {
+          padding: 12px 14px;
+        }
+
+        .sidebar .brand {
+          margin-bottom: 10px;
+          font-size: 15px;
+        }
+
+        .sidebar .nav {
+          overflow-x: auto;
+          grid-template-columns: repeat(4, minmax(72px, 1fr));
+          scrollbar-width: none;
+        }
+
+        .sidebar .nav::-webkit-scrollbar {
+          display: none;
+        }
+
+        .main {
+          padding: 22px 14px 40px;
+        }
+
+        .topbar {
+          margin-bottom: 20px;
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        .panel-head {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .periods {
+          justify-content: space-between;
+        }
+
+        .period {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .chart-wrap {
+          overflow: hidden;
+          padding: 12px 8px 4px;
+        }
+
+        .chart {
+          width: 100%;
+          height: 260px;
+          min-height: 0;
+        }
+
+        .axis-text {
+          font-size: 16px;
+        }
+      }
+    </style>
   </head>
   <body>
-    <p>this is a placeholder for your app/site!</p>
+    <div class="shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">FX</span>
+          <span>Currency Lab</span>
+        </div>
+        <p class="nav-label">Workspace</p>
+        <nav class="nav">
+          <a class="active" href="#" aria-current="page"><span class="nav-dot"></span> Trends</a>
+          <a href="#"><span class="nav-dot"></span> Watchlist</a>
+          <a href="#"><span class="nav-dot"></span> Compare</a>
+          <a href="#"><span class="nav-dot"></span> Alerts</a>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Market overview</p>
+            <h1>Currency trends</h1>
+          </div>
+          <div class="avatar" aria-label="User profile">AK</div>
+        </header>
+
+        <section class="stats" aria-label="Currency summary">
+          <article class="stat">
+            <div class="stat-head"><span class="code">USD</span><span class="trend">+2.4%</span></div>
+            <p class="value">1.0842</p><p class="label">vs EUR · current</p>
+          </article>
+          <article class="stat">
+            <div class="stat-head"><span class="code">EUR</span><span class="trend">+1.8%</span></div>
+            <p class="value">0.9221</p><p class="label">vs USD · current</p>
+          </article>
+          <article class="stat">
+            <div class="stat-head"><span class="code">GBP</span><span class="trend">+0.9%</span></div>
+            <p class="value">1.2764</p><p class="label">vs USD · current</p>
+          </article>
+          <article class="stat">
+            <div class="stat-head"><span class="code">JPY</span><span class="trend">+3.1%</span></div>
+            <p class="value">149.42</p><p class="label">vs USD · current</p>
+          </article>
+        </section>
+
+        <section class="panel" aria-labelledby="chart-title">
+          <div class="panel-head">
+            <div>
+              <h2 id="chart-title">Relative performance</h2>
+              <p class="subtext">Indexed movement across the selected period</p>
+            </div>
+            <div class="periods" aria-label="Chart period">
+              <button class="period" type="button" data-period="1D">1D</button>
+              <button class="period" type="button" data-period="1W">1W</button>
+              <button class="period active" type="button" data-period="1M" aria-pressed="true">1M</button>
+              <button class="period" type="button" data-period="1Y">1Y</button>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <svg class="chart" viewBox="0 0 920 330" preserveAspectRatio="none" role="img" aria-labelledby="svg-title svg-desc">
+              <title id="svg-title">Currency trend chart</title>
+              <desc id="svg-desc">A line chart comparing USD, EUR, GBP, and JPY over time.</desc>
+              <g aria-hidden="true">
+                <line class="grid-line" x1="50" y1="40" x2="890" y2="40"></line>
+                <line class="grid-line" x1="50" y1="105" x2="890" y2="105"></line>
+                <line class="grid-line" x1="50" y1="170" x2="890" y2="170"></line>
+                <line class="grid-line" x1="50" y1="235" x2="890" y2="235"></line>
+                <line class="grid-line" x1="50" y1="300" x2="890" y2="300"></line>
+                <text class="axis-text" x="10" y="44">+4%</text>
+                <text class="axis-text" x="10" y="109">+2%</text>
+                <text class="axis-text" x="18" y="174">0%</text>
+                <text class="axis-text" x="12" y="239">−2%</text>
+                <text class="axis-text" x="12" y="304">−4%</text>
+                <text class="axis-text" data-axis-label="start" x="50" y="326">Start</text>
+                <text class="axis-text" data-axis-label="middle" x="440" y="326">Midpoint</text>
+                <text class="axis-text" data-axis-label="end" x="840" y="326">Now</text>
+              </g>
+              <path class="line usd" data-line="USD" d="M50 235 C130 220, 185 250, 250 206 S380 175, 440 190 S560 130, 620 150 S750 90, 890 105"></path>
+              <path class="line eur" data-line="EUR" d="M50 210 C130 200, 180 215, 250 185 S370 180, 440 165 S560 145, 620 120 S760 110, 890 72"></path>
+              <path class="line gbp" data-line="GBP" d="M50 245 C125 240, 185 220, 250 228 S370 200, 440 210 S555 180, 620 190 S760 158, 890 165"></path>
+              <path class="line jpy" data-line="JPY" d="M50 225 C125 205, 190 230, 250 215 S360 225, 440 200 S550 210, 620 175 S760 158, 890 130"></path>
+            </svg>
+          </div>
+
+          <div class="legend" aria-label="Currency visibility">
+            <button class="currency-toggle" type="button" data-currency="USD" aria-pressed="true"><span class="swatch usd"></span>USD</button>
+            <button class="currency-toggle" type="button" data-currency="EUR" aria-pressed="true"><span class="swatch eur"></span>EUR</button>
+            <button class="currency-toggle" type="button" data-currency="GBP" aria-pressed="true"><span class="swatch gbp"></span>GBP</button>
+            <button class="currency-toggle" type="button" data-currency="JPY" aria-pressed="true"><span class="swatch jpy"></span>JPY</button>
+          </div>
+        </section>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </main>
+    </div>
+
+    <script>
+      const status = document.querySelector('#status');
+      const periodButtons = [...document.querySelectorAll('[data-period]')];
+      const currencyButtons = [...document.querySelectorAll('[data-currency]')];
+      const lines = [...document.querySelectorAll('[data-line]')];
+      const chartDescription = document.querySelector('#svg-desc');
+      const axisLabels = {
+        start: document.querySelector('[data-axis-label="start"]'),
+        middle: document.querySelector('[data-axis-label="middle"]'),
+        end: document.querySelector('[data-axis-label="end"]'),
+      };
+      const supportedPeriods = new Set(['1D', '1W', '1M', '1Y']);
+      const supportedCurrencies = new Set(['USD', 'EUR', 'GBP', 'JPY']);
+      const storageKey = 'currency-trends-state';
+      const periodScale = { '1D': 0.4, '1W': 0.65, '1M': 1, '1Y': 1.8 };
+      const periodLabels = {
+        '1D': ['9 AM', '12 PM', 'Now'],
+        '1W': ['Mon', 'Thu', 'Sun'],
+        '1M': ['Start', 'Midpoint', 'Now'],
+        '1Y': ['Jan', 'Jul', 'Dec'],
+      };
+      const currencySeries = {
+        USD: [-0.4, -0.2, 0.1, -0.1, 0.4, 0.7, 0.5, 1.2, 1.5, 1.3, 2.0, 2.4],
+        EUR: [-0.8, -0.5, -0.3, -0.1, 0.2, 0.5, 0.8, 0.6, 1.1, 1.5, 1.8, 2.1],
+        GBP: [-1.2, -1.0, -0.8, -0.5, -0.3, -0.1, 0.1, 0.4, 0.7, 0.9, 1.1, 1.3],
+        JPY: [-0.9, -0.6, -0.4, -0.2, 0.1, 0.3, 0.5, 0.8, 1.1, 1.4, 1.7, 2.0],
+      };
+
+      let state = defaultState();
+
+      function setStatus(message) {
+        status.textContent = message;
+      }
+
+      function defaultState() {
+        return {
+          period: '1M',
+          currencies: ['USD', 'EUR', 'GBP', 'JPY'],
+        };
+      }
+
+      function normalizeState(value) {
+        if (!value || !supportedPeriods.has(value.period) || !Array.isArray(value.currencies)) {
+          throw new Error('Invalid saved state.');
+        }
+        if (value.currencies.some(currency => !supportedCurrencies.has(currency))) {
+          throw new Error('Invalid saved currency.');
+        }
+        return {
+          period: value.period,
+          currencies: [...new Set(value.currencies)],
+        };
+      }
+
+      function readLocalState() {
+        try {
+          const saved = localStorage.getItem(storageKey);
+          return saved ? normalizeState(JSON.parse(saved)) : defaultState();
+        } catch {
+          setStatus('Saved settings could not be read. Using defaults.');
+          return defaultState();
+        }
+      }
+
+      async function loadState() {
+        try {
+          const response = await fetch('/api/state');
+          if (response.ok) {
+            return normalizeState(await response.json());
+          }
+        } catch {
+          setStatus('Using local settings.');
+        }
+
+        setStatus('Using local settings.');
+        return readLocalState();
+      }
+
+      function createPath(values) {
+        const left = 50;
+        const right = 890;
+        const top = 40;
+        const bottom = 300;
+        const width = right - left;
+        const step = width / (values.length - 1);
+
+        return values.map((value, index) => {
+          const x = left + index * step;
+          const y = Math.max(top, Math.min(bottom, 170 - value * 24));
+          return `${index === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
+        }).join(' ');
+      }
+
+      function renderChart(period, currencies) {
+        const selected = new Set(currencies);
+        const scale = periodScale[period];
+
+        for (const line of lines) {
+          const currency = line.dataset.line;
+          line.style.display = selected.has(currency) ? '' : 'none';
+          if (selected.has(currency)) {
+            const values = currencySeries[currency].map(value => value * scale);
+            line.setAttribute('d', createPath(values));
+          }
+        }
+
+        const labels = periodLabels[period];
+        axisLabels.start.textContent = labels[0];
+        axisLabels.middle.textContent = labels[1];
+        axisLabels.end.textContent = labels[2];
+        chartDescription.textContent =
+          `A ${period} line chart comparing ${currencies.join(', ') || 'no currencies'} over time.`;
+      }
+
+      function render(state) {
+        for (const button of periodButtons) {
+          const active = button.dataset.period === state.period;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        }
+
+        const selected = new Set(state.currencies);
+        for (const button of currencyButtons) {
+          const active = selected.has(button.dataset.currency);
+          button.setAttribute('aria-pressed', String(active));
+        }
+        for (const line of lines) {
+          line.style.display = selected.has(line.dataset.line) ? '' : 'none';
+        }
+        renderChart(state.period, state.currencies);
+      }
+
+      async function save(patch) {
+        const next = normalizeState({ ...state, ...patch });
+        try {
+          const response = await fetch('/api/state', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(patch),
+          });
+          if (!response.ok) {
+            throw new Error('API unavailable.');
+          }
+          state = normalizeState(await response.json());
+          render(state);
+          setStatus('Wireframe state updated.');
+        } catch (error) {
+          state = next;
+          render(state);
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(state));
+            setStatus('Settings updated locally.');
+          } catch {
+            setStatus('Updated for this session. Browser storage is unavailable.');
+          }
+        }
+      }
+
+      for (const button of periodButtons) {
+        button.addEventListener('click', () => save({ period: button.dataset.period }));
+      }
+
+      for (const button of currencyButtons) {
+        button.addEventListener('click', () => {
+          const selected = new Set(state.currencies);
+          const currency = button.dataset.currency;
+          if (selected.has(currency)) {
+            selected.delete(currency);
+          } else {
+            selected.add(currency);
+          }
+          save({ currencies: [...selected] });
+        });
+      }
+
+      render(state);
+      loadState().then(next => {
+        state = normalizeState(next);
+        render(state);
+      });
+    </script>
   </body>
 </html>
